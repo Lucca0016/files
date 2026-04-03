@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taskly — Organize sua vida com IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ AUTH ══════════════════════════════ -->
+<div id="auth-screen">
+  <div class="auth-left">
+    <div class="brand-row"><div class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><span class="brand-name">Taskly</span></div>
+    <h1 class="hero-title">Organize tudo.<br><span>Foque no que importa.</span></h1>
+    <p class="hero-sub">Gestão de tarefas com IA, Pomodoro integrado e gamificação que mantém você motivado todo dia.</p>
+    <div class="feat-list">
+      <div class="feat"><span class="feat-ck">✓</span><span><strong>IA Organizadora</strong> — reorganiza sua agenda em tempo real</span></div>
+      <div class="feat"><span class="feat-ck">✓</span><span><strong>Pomodoro + Streak</strong> — foco gamificado estilo Duolingo</span></div>
+      <div class="feat"><span class="feat-ck">✓</span><span><strong>Categorias inteligentes</strong> — escola, trabalho, freela, academia</span></div>
+      <div class="feat"><span class="feat-ck">✓</span><span><strong>Notificações 30min antes</strong> — nunca perca uma tarefa</span></div>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-box">
+      <div class="tab-row">
+        <button class="tab-btn active" id="tab-login" onclick="authTab('login')">Entrar</button>
+        <button class="tab-btn" id="tab-reg" onclick="authTab('register')">Criar conta</button>
+      </div>
+      <!-- LOGIN -->
+      <div id="form-login">
+        <h2>Bem-vindo de volta</h2>
+        <p class="form-sub">Entre na sua conta para continuar</p>
+        <button class="google-btn" onclick="loginGoogle()"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Continuar com Google</button>
+        <div class="or-line"><span>ou</span></div>
+        <div class="fg"><label>Email</label><input type="email" id="li-email" placeholder="seu@email.com" class="fi"></div>
+        <div class="fg"><label>Senha</label><input type="password" id="li-pass" placeholder="••••••••" class="fi" onkeydown="if(event.key==='Enter')doLogin()"></div>
+        <div class="msg error" id="li-err"></div>
+        <button class="btn-primary w100" onclick="doLogin()">Entrar</button>
+        <div class="auth-switch">Não tem conta? <a onclick="authTab('register')">Criar grátis</a></div>
+      </div>
+      <!-- REGISTER -->
+      <div id="form-register" style="display:none">
+        <h2>Criar sua conta</h2>
+        <p class="form-sub">Grátis para sempre, sem cartão</p>
+        <div class="avatar-upload">
+          <div class="av-wrap" id="av-wrap" onclick="document.getElementById('av-file').click()"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--tx3)" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          <span class="av-hint">Foto de perfil (opcional)</span>
+          <input type="file" id="av-file" accept="image/*" style="display:none" onchange="loadAvatar(event)">
+        </div>
+        <button class="google-btn" onclick="loginGoogle()"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Cadastrar com Google</button>
+        <div class="or-line"><span>ou</span></div>
+        <div class="fg"><label>Nome completo</label><input type="text" id="rg-name" placeholder="Seu nome" class="fi"></div>
+        <div class="fg"><label>Email</label><input type="email" id="rg-email" placeholder="seu@email.com" class="fi"></div>
+        <div class="fg"><label>Senha</label><input type="password" id="rg-pass" placeholder="Mínimo 6 caracteres" class="fi"></div>
+        <div class="fg"><label>Confirmar senha</label><input type="password" id="rg-pass2" placeholder="Repita a senha" class="fi" onkeydown="if(event.key==='Enter')doRegister()"></div>
+        <div class="msg error" id="rg-err"></div>
+        <div class="msg success" id="rg-ok"></div>
+        <button class="btn-primary w100" id="rg-btn" onclick="doRegister()">Criar conta grátis</button>
+        <div class="auth-switch">Já tem conta? <a onclick="authTab('login')">Entrar</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ APP ════════════════════════════════ -->
+<div id="app-screen" style="display:none">
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sb-top">
+        <div class="sb-brand"><div class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><span>Taskly</span></div>
+        <!-- FREE PLAN BANNER -->
+        <div class="free-banner" id="free-banner">
+          <div class="free-banner-top">
+            <span class="free-tag">PLANO GRÁTIS</span>
+            <span class="free-limit">Limitado</span>
+          </div>
+          <p class="free-banner-txt">Desbloqueie IA, Pomodoro, Relatórios e Conquistas</p>
+          <button class="free-upgrade-btn" onclick="openUpgradeModal()">⚡ Fazer upgrade</button>
+        </div>
+        <nav>
+          <div class="nav-section">Principal</div>
+          <button class="nav-item active" data-page="dashboard" onclick="goPage('dashboard',this)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
+          <button class="nav-item" data-page="tasks" onclick="goPage('tasks',this)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,5 6,9 2,15"/><line x1="9" y1="5" x2="18" y2="5"/><line x1="9" y1="10" x2="18" y2="10"/><line x1="9" y1="15" x2="18" y2="15"/></svg>Tarefas</button>
+          <button class="nav-item" data-page="calendar" onclick="goPage('calendar',this)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="16" height="15" rx="2"/><line x1="6" y1="1" x2="6" y2="5"/><line x1="14" y1="1" x2="14" y2="5"/><line x1="2" y1="8" x2="18" y2="8"/></svg>Calendário</button>
+          <div class="nav-section">Foco <span class="pro-label">PRO</span></div>
+          <button class="nav-item" data-page="pomodoro" onclick="goPage('pomodoro',this)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><polyline points="10,5 10,10 13,13"/></svg>Pomodoro</button>
+          <button class="nav-item" data-page="ai" onclick="goPage('ai',this)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10,2 C6,2 3,5 3,9 C3,11 4,13 6,14.5 L6,17 L14,17 L14,14.5 C16,13 17,11 17,9 C17,5 14,2 10,2Z"/><line x1="8" y1="17" x2="8" y2="19"/><line x1="12" y1="17" x2="12" y2="19"/></svg>IA Organizadora</button>
+          <div class="nav-section">Progresso <span class="pro-label">PRO</span></div>
+          <button class="nav-item" data-page="reports" onclick="goPage('reports',this)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,16 6,10 11,12 18,4"/><line x1="2" y1="16" x2="18" y2="16"/></svg>Relatórios</button>
+          <button class="nav-item" data-page="gamification" onclick="goPage('gamification',this)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="10,1 12.5,7 19,7 14,11 16,18 10,14 4,18 6,11 1,7 7.5,7"/></svg>Conquistas</button>
+        </nav>
+      </div>
+      <div class="sb-user">
+        <div class="user-row">
+          <div class="user-av" id="sb-av"></div>
+          <div class="user-info"><div class="user-name" id="sb-name">–</div><div id="plan-badge" class="plan-badge free">Grátis</div></div>
+          <button class="logout-btn" onclick="doLogout()" title="Sair"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13,3 L17,10 L13,17"/><line x1="17" y1="10" x2="6" y2="10"/><path d="M6,4 L2,4 L2,16 L6,16"/></svg></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="tb-title" id="pg-title">Dashboard</div>
+        <div class="tb-actions">
+          <button class="add-btn" onclick="openTaskModal()"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>Nova tarefa</button>
+          <div class="notif-btn" onclick="toggleNotif()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10,2 C7,2 5,4 5,7 L5,12 L3,14 L17,14 L15,12 L15,7 C15,4 13,2 10,2Z"/><path d="M7.5,14 C7.5,15.4 8.6,16.5 10,16.5 C11.4,16.5 12.5,15.4 12.5,14"/></svg><span class="notif-dot"></span></div>
+        </div>
+      </header>
+
+      <!-- NOTIF PANEL -->
+      <div class="notif-panel" id="notif-panel">
+        <div class="np-header"><span>Notificações</span><button onclick="toggleNotif()">✕</button></div>
+        <div id="notif-list">
+          <div class="np-item unread"><div class="np-title">Bem-vindo ao Taskly! 🎉</div><div class="np-time">Agora</div></div>
+          <div class="np-item"><div class="np-title">Adicione suas primeiras tarefas</div><div class="np-time">Dica</div></div>
+        </div>
+      </div>
+
+      <main class="content">
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="pg-dashboard">
+          <div class="greet-block"><h2 id="greet-title">Olá! 👋</h2><p id="greet-sub">Carregando...</p></div>
+          <div class="kpi-row">
+            <div class="kpi-card green"><div class="kpi-label">Concluídas hoje</div><div class="kpi-value" id="k-done">0</div><div class="kpi-sub" id="k-done-sub">de 0 tarefas</div></div>
+            <div class="kpi-card blue"><div class="kpi-label">Tempo focado</div><div class="kpi-value">—</div><div class="kpi-sub">upgrade pro</div></div>
+            <div class="kpi-card amber"><div class="kpi-label">Streak atual</div><div class="kpi-value">—</div><div class="kpi-sub">upgrade pro</div></div>
+            <div class="kpi-card purple"><div class="kpi-label">Em aberto</div><div class="kpi-value" id="k-open">0</div><div class="kpi-sub">tarefas</div></div>
+          </div>
+          <div class="two-col">
+            <div>
+              <div class="card">
+                <div class="card-header"><span class="card-title">Tarefas de hoje</span><button class="card-link" onclick="goPage('tasks',document.querySelector('[data-page=tasks]'))">Ver todas →</button></div>
+                <div id="dash-task-list"></div>
+              </div>
+              <div class="card" style="margin-top:16px">
+                <div class="card-header"><span class="card-title">Agenda do dia</span></div>
+                <div class="timeline">
+                  <div class="tl-item"><span class="tl-time">—</span><div class="tl-pin escola"></div><div class="tl-event escola"><div class="tl-name">Adicione tarefas com horário</div><div class="tl-dur">elas aparecem aqui</div></div></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <!-- FREE PLAN UPGRADE CARD -->
+              <div class="upgrade-teaser" id="upgrade-teaser">
+                <div class="ut-badge">🔒 Plano Grátis</div>
+                <div class="ut-title">Você está limitado</div>
+                <p class="ut-desc">Usuários Pro têm acesso completo à IA, Pomodoro, Relatórios e Conquistas.</p>
+                <div class="ut-features">
+                  <div class="ut-feat locked">🤖 IA Organizadora</div>
+                  <div class="ut-feat locked">🍅 Timer Pomodoro</div>
+                  <div class="ut-feat locked">📊 Relatórios</div>
+                  <div class="ut-feat locked">🏆 Conquistas</div>
+                  <div class="ut-feat ok">✅ Tarefas ilimitadas</div>
+                  <div class="ut-feat ok">📅 Calendário</div>
+                  <div class="ut-feat ok">🔔 Notificações</div>
+                </div>
+                <button class="ut-cta" onclick="openUpgradeModal()">⚡ Quero o Pro agora</button>
+                <div class="ut-price">A partir de <strong>R$ 17,90/mês</strong></div>
+              </div>
+              <div class="card" style="margin-top:16px">
+                <div class="card-header"><span class="card-title">Dica do dia</span></div>
+                <div class="tip-block">
+                  <div class="tip-icon">💡</div>
+                  <p>Use categorias para organizar melhor suas tarefas: escola, trabalho, curso, academia ou freela.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAREFAS -->
+        <section class="page" id="pg-tasks">
+          <div class="filter-bar">
+            <button class="filter-btn active" onclick="setFilter('all',this)">Todas</button>
+            <button class="filter-btn" onclick="setFilter('today',this)">Hoje</button>
+            <button class="filter-btn" onclick="setFilter('escola',this)">Escola</button>
+            <button class="filter-btn" onclick="setFilter('work',this)">Trabalho</button>
+            <button class="filter-btn" onclick="setFilter('curso',this)">Curso</button>
+            <button class="filter-btn" onclick="setFilter('gym',this)">Academia</button>
+            <button class="filter-btn" onclick="setFilter('freela',this)">Freela</button>
+            <button class="filter-btn" onclick="setFilter('alta',this)">Alta prioridade</button>
+          </div>
+          <div id="task-cards"></div>
+        </section>
+
+        <!-- CALENDÁRIO -->
+        <section class="page" id="pg-calendar">
+          <div class="two-col">
+            <div class="card">
+              <div class="cal-nav"><button class="cal-nav-btn" onclick="calShift(-1)">‹</button><span class="cal-month-label" id="cal-label">–</span><button class="cal-nav-btn" onclick="calShift(1)">›</button></div>
+              <div class="cal-grid" id="cal-grid"></div>
+            </div>
+            <div>
+              <div class="card"><div class="card-header"><span class="card-title" id="cal-day-title">Selecione um dia</span></div><div id="cal-day-tasks"><p style="font-size:13px;color:var(--tx2);padding:8px 0">Clique em um dia para ver as tarefas.</p></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- POMODORO (PRO) -->
+        <section class="page" id="pg-pomodoro">
+          <div class="three-col">
+            <div class="card" style="text-align:center">
+              <div class="pom-modes"><button class="pom-mode active" id="pm-focus" onclick="setPomMode('focus',this)">Foco 25m</button><button class="pom-mode" id="pm-short" onclick="setPomMode('short',this)">Pausa 5m</button><button class="pom-mode" id="pm-long" onclick="setPomMode('long',this)">Longa 15m</button></div>
+              <div class="pom-ring-wrap"><svg class="pom-svg" width="184" height="184" viewBox="0 0 184 184"><circle class="pom-track" cx="92" cy="92" r="80"/><circle class="pom-arc" id="pom-arc" cx="92" cy="92" r="80"/></svg><div class="pom-center"><div class="pom-time" id="pom-display">25:00</div><div class="pom-mode-label" id="pom-mode-label">Tempo de foco</div></div></div>
+              <div class="pom-controls"><button class="pom-ctrl-btn" onclick="resetPom()">↺</button><button class="pom-ctrl-btn main" id="pom-play" onclick="togglePom()">▶</button><button class="pom-ctrl-btn" onclick="skipPom()">⏭</button></div>
+              <div class="pom-current-task" id="pom-task-label">Selecione uma tarefa</div>
+              <div class="pom-stats"><div class="pom-stat"><div class="pom-stat-val" id="pom-today">0</div><div class="pom-stat-label">Hoje</div></div><div class="pom-stat"><div class="pom-stat-val" id="pom-total">0</div><div class="pom-stat-label">Total</div></div></div>
+            </div>
+            <div><div class="card"><div class="card-header"><span class="card-title">Selecionar tarefa</span></div><div id="pom-task-list"></div></div></div>
+            <div>
+              <div class="card">
+                <div class="card-header"><span class="card-title">Streak diário 🔥</span></div>
+                <div class="streak-big"><div class="streak-fire">🔥</div><div class="streak-num">1</div><div class="streak-sub">dias produtivos</div><div class="streak-row" style="justify-content:center;margin-top:14px"><div class="s-day today">Hoje</div></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- IA (PRO) -->
+        <section class="page" id="pg-ai">
+          <div class="two-col">
+            <div>
+              <div class="ai-panel full-ai">
+                <div class="ai-badge"><span class="ai-dot"></span> IA Organizadora — Claude</div>
+                <div class="ai-hero-title">Como posso ajudar hoje?</div>
+                <p class="ai-desc" style="margin-bottom:18px">Peça para reorganizar sua agenda, criar plano de estudos, priorizar tarefas ou qualquer coisa sobre produtividade.</p>
+                <div class="ai-quick-grid">
+                  <div class="ai-chip" onclick="aiChipFull('Tenho prova amanhã, crie um plano de estudos para hoje à noite')"><strong>📚 Plano para prova</strong>Estudo otimizado esta noite</div>
+                  <div class="ai-chip" onclick="aiChipFull('Organize minha semana com escola, trabalho e curso')"><strong>📅 Organizar semana</strong>Rotina equilibrada</div>
+                  <div class="ai-chip" onclick="aiChipFull('Tenho escola, trabalho, academia e freelas. Como priorizar?')"><strong>🎯 Priorizar tarefas</strong>O que fazer primeiro</div>
+                  <div class="ai-chip" onclick="aiChipFull('Estou sobrecarregado. Me ajude a equilibrar minha rotina')"><strong>⚖️ Sobrecarregado</strong>Estratégias de equilíbrio</div>
+                </div>
+                <div class="ai-loading" id="ai-loading-f"><span></span><span></span><span></span></div>
+                <div class="ai-response" id="ai-resp-f"></div>
+                <div class="ai-input-row" style="margin-top:14px"><input class="ai-input" id="ai-q-f" placeholder="Digite sua pergunta..." onkeydown="if(event.key==='Enter')aiSend('ai-q-f','ai-resp-f','ai-loading-f')"><button class="ai-send-btn" onclick="aiSend('ai-q-f','ai-resp-f','ai-loading-f')">Enviar ⚡</button></div>
+              </div>
+            </div>
+            <div>
+              <div class="card"><div class="card-header"><span class="card-title">Análise da semana</span></div>
+                <div class="ai-insight"><strong>⚡ Pico de produtividade</strong><p>Você rende mais entre 08h e 11h. Agende tarefas difíceis nesse horário.</p></div>
+                <div class="ai-insight"><strong>🏆 Continue assim!</strong><p>A IA analisa seus padrões e sugere melhorias personalizadas.</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RELATÓRIOS (PRO) -->
+        <section class="page" id="pg-reports">
+          <div class="kpi-row">
+            <div class="kpi-card green"><div class="kpi-label">Tarefas concluídas</div><div class="kpi-value" id="r-done">0</div><div class="kpi-sub">esta semana</div></div>
+            <div class="kpi-card blue"><div class="kpi-label">Horas focadas</div><div class="kpi-value">0h</div><div class="kpi-sub">esta semana</div></div>
+            <div class="kpi-card amber"><div class="kpi-label">Taxa de conclusão</div><div class="kpi-value">0%</div><div class="kpi-sub">esta semana</div></div>
+            <div class="kpi-card purple"><div class="kpi-label">Pomodoros</div><div class="kpi-value">0</div><div class="kpi-sub">esta semana</div></div>
+          </div>
+          <div class="card"><div class="card-header"><span class="card-title">Suas estatísticas aparecerão aqui conforme você usa o app</span></div><div class="empty-state"><div class="icon">📊</div><p>Complete tarefas e use o Pomodoro para ver seus relatórios.</p></div></div>
+        </section>
+
+        <!-- CONQUISTAS (PRO) -->
+        <section class="page" id="pg-gamification">
+          <div class="two-col">
+            <div>
+              <div class="card"><div class="card-header"><span class="card-title">Seu progresso</span></div>
+                <div class="level-row"><div class="level-badge">1</div><div><div class="level-title">Iniciante</div><div class="level-sub">0 / 100 XP para nível 2</div></div></div>
+                <div class="xp-bar"><div class="xp-fill" style="width:0%"></div></div>
+              </div>
+              <div class="card" style="margin-top:16px"><div class="card-header"><span class="card-title">Conquistas</span></div>
+                <div class="badge-grid">
+                  <div class="badge-item"><div class="badge-icon dim">🔥</div><div class="badge-name">Streak 7d</div></div>
+                  <div class="badge-item"><div class="badge-icon dim">🍅</div><div class="badge-name">50 Pomodoros</div></div>
+                  <div class="badge-item"><div class="badge-icon dim">⚡</div><div class="badge-name">Madrugador</div></div>
+                  <div class="badge-item"><div class="badge-icon dim">🎯</div><div class="badge-name">Focado</div></div>
+                </div>
+              </div>
+            </div>
+            <div><div class="card"><div class="card-header"><span class="card-title">Ranking</span></div><div class="empty-state"><div class="icon">🏆</div><p>Complete tarefas para aparecer no ranking!</p></div></div></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: TASK SUGGESTIONS ═══════════ -->
+<div class="modal-overlay" id="suggestions-modal">
+  <div class="modal-box suggestions-box">
+    <div class="sug-header">
+      <div class="sug-emoji">🚀</div>
+      <h3>Bem-vindo ao Taskly!</h3>
+      <p>Selecione tarefas para começar. Você pode editar ou excluir depois.</p>
+    </div>
+    <div class="sug-grid">
+      <div class="suggestion-item" data-idx="0" onclick="toggleSuggestion(0)"><div class="sug-emoji-sm">📚</div><div class="sug-info"><div class="sug-title">Estudar para prova</div><div class="sug-meta"><span class="tag escola">escola</span><span class="tag-pri alta">Alta</span></div></div><div class="sug-check">✓</div></div>
+      <div class="suggestion-item" data-idx="1" onclick="toggleSuggestion(1)"><div class="sug-emoji-sm">💼</div><div class="sug-info"><div class="sug-title">Reunião de trabalho</div><div class="sug-meta"><span class="tag work">trabalho</span><span class="tag-pri alta">Alta</span></div></div><div class="sug-check">✓</div></div>
+      <div class="suggestion-item" data-idx="2" onclick="toggleSuggestion(2)"><div class="sug-emoji-sm">💻</div><div class="sug-info"><div class="sug-title">Aula online</div><div class="sug-meta"><span class="tag curso">curso</span><span class="tag-pri media">Média</span></div></div><div class="sug-check">✓</div></div>
+      <div class="suggestion-item" data-idx="3" onclick="toggleSuggestion(3)"><div class="sug-emoji-sm">🏋️</div><div class="sug-info"><div class="sug-title">Treino na academia</div><div class="sug-meta"><span class="tag gym">academia</span><span class="tag-pri baixa">Baixa</span></div></div><div class="sug-check">✓</div></div>
+      <div class="suggestion-item" data-idx="4" onclick="toggleSuggestion(4)"><div class="sug-emoji-sm">🔧</div><div class="sug-info"><div class="sug-title">Entregar projeto freela</div><div class="sug-meta"><span class="tag freela">freela</span><span class="tag-pri alta">Alta</span></div></div><div class="sug-check">✓</div></div>
+      <div class="suggestion-item" data-idx="5" onclick="toggleSuggestion(5)"><div class="sug-emoji-sm">📖</div><div class="sug-info"><div class="sug-title">Leitura de 30 minutos</div><div class="sug-meta"><span class="tag escola">escola</span><span class="tag-pri baixa">Baixa</span></div></div><div class="sug-check">✓</div></div>
+      <div class="suggestion-item" data-idx="6" onclick="toggleSuggestion(6)"><div class="sug-emoji-sm">📧</div><div class="sug-info"><div class="sug-title">Responder e-mails</div><div class="sug-meta"><span class="tag work">trabalho</span><span class="tag-pri media">Média</span></div></div><div class="sug-check">✓</div></div>
+      <div class="suggestion-item" data-idx="7" onclick="toggleSuggestion(7)"><div class="sug-emoji-sm">🧘</div><div class="sug-info"><div class="sug-title">Exercícios em casa</div><div class="sug-meta"><span class="tag gym">academia</span><span class="tag-pri baixa">Baixa</span></div></div><div class="sug-check">✓</div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeSuggestionsModal()">Pular por agora</button>
+      <button class="btn-primary" onclick="addSelectedSuggestions()">Adicionar selecionadas ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: UPGRADE ════════════════════ -->
+<div class="modal-overlay" id="upgrade-modal">
+  <div class="modal-box upgrade-box">
+    <button class="modal-close" onclick="closeUpgradeModal()">✕</button>
+    <div class="up-header">
+      <div class="up-crown">👑</div>
+      <h3>Desbloqueie o Taskly Pro</h3>
+      <p>Tenha acesso completo a tudo que o Taskly oferece</p>
+    </div>
+    <div class="up-features-list">
+      <div class="up-feat"><span class="up-check">✓</span><div><strong>IA Organizadora</strong><span>Reorganiza sua agenda automaticamente</span></div></div>
+      <div class="up-feat"><span class="up-check">✓</span><div><strong>Timer Pomodoro</strong><span>Foco total com pausas automáticas</span></div></div>
+      <div class="up-feat"><span class="up-check">✓</span><div><strong>Relatórios semanais</strong><span>Visualize sua evolução e produtividade</span></div></div>
+      <div class="up-feat"><span class="up-check">✓</span><div><strong>Conquistas & Ranking</strong><span>Gamificação para manter a motivação</span></div></div>
+      <div class="up-feat"><span class="up-check">✓</span><div><strong>Notificações inteligentes</strong><span>Alertas 30min antes de cada tarefa</span></div></div>
+      <div class="up-feat"><span class="up-check">✓</span><div><strong>Streak de dias produtivos</strong><span>Mantenha o hábito com recompensas</span></div></div>
+    </div>
+    <div class="up-plans">
+      <div class="up-plan" onclick="selectPlan('monthly')">
+        <div class="up-plan-name">Mensal</div>
+        <div class="up-plan-price">R$ 17,90<span>/mês</span></div>
+        <div class="up-plan-desc">Cancele quando quiser</div>
+        <button class="up-plan-btn">Escolher →</button>
+      </div>
+      <div class="up-plan featured" onclick="selectPlan('annual')">
+        <div class="up-plan-badge">MELHOR VALOR</div>
+        <div class="up-plan-name">Anual</div>
+        <div class="up-plan-price">R$ 179,90<span>/ano</span></div>
+        <div class="up-plan-desc up-plan-save">Economia de R$ 34,90 🎉</div>
+        <button class="up-plan-btn featured-btn">Escolher →</button>
+      </div>
+    </div>
+    <div class="up-guarantee">🔒 Pagamento 100% seguro · Cancele quando quiser</div>
+  </div>
+</div>
+
+<!-- ══ MODAL: CHECKOUT ═══════════════════ -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal-box checkout-box">
+    <button class="modal-close" onclick="closeCheckoutModal()">✕</button>
+
+    <!-- Header -->
+    <div class="co-header">
+      <div class="co-brand"><svg viewBox="0 0 24 24" fill="none" stroke="var(--indigo2)" stroke-width="2.5" stroke-linecap="round" width="20" height="20"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Taskly</div>
+      <div class="co-plan-info"><span id="co-plan-label">Plano Pro Mensal</span><strong id="co-price-label">R$ 17,90/mês</strong></div>
+    </div>
+
+    <!-- Step indicators -->
+    <div class="co-steps">
+      <div class="co-step-dot active"></div>
+      <div class="co-step-line"></div>
+      <div class="co-step-dot"></div>
+      <div class="co-step-line"></div>
+      <div class="co-step-dot"></div>
+    </div>
+
+    <!-- STEP 1: Personal info -->
+    <div id="co-step-1">
+      <div class="co-step-title">1. Seus dados</div>
+      <div class="fg"><label>Nome completo</label><input type="text" id="co-name" class="fi" placeholder="Como você se chama?"></div>
+      <div class="fg"><label>Email</label><input type="email" id="co-email" class="fi" placeholder="para envio da confirmação"></div>
+      <div class="msg error" id="co-error"></div>
+      <button class="btn-primary w100" style="margin-top:4px" onclick="goCheckoutStep(2)">Continuar →</button>
+    </div>
+
+    <!-- STEP 2: Payment -->
+    <div id="co-step-2" style="display:none">
+      <div class="co-step-title">2. Forma de pagamento</div>
+      <div class="pay-tabs">
+        <button class="pay-tab active" id="pay-credit" onclick="setPayMethod('credit')">💳 Cartão de crédito</button>
+        <button class="pay-tab" id="pay-pix" onclick="setPayMethod('pix')">⚡ Pix</button>
+      </div>
+
+      <!-- Credit card form -->
+      <div id="credit-form">
+        <div class="card-preview" id="card-preview-box">
+          <div class="card-preview-inner">
+            <div class="card-chip"></div>
+            <div class="card-num-preview" id="card-num-preview">•••• •••• •••• ••••</div>
+            <div class="card-bottom-row"><span id="card-name-preview">SEU NOME</span><span id="card-exp-preview">MM/AA</span></div>
+          </div>
+        </div>
+        <div class="fg"><label>Número do cartão</label><input type="text" id="co-card-num" class="fi" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCardNum(this);document.getElementById('card-num-preview').textContent=this.value||'•••• •••• •••• ••••'"></div>
+        <div class="fg"><label>Nome no cartão</label><input type="text" id="co-card-name" class="fi" placeholder="NOME SOBRENOME" oninput="document.getElementById('card-name-preview').textContent=this.value.toUpperCase()||'SEU NOME'"></div>
+        <div class="form-row"><div class="fg"><label>Validade</label><input type="text" id="co-card-exp" class="fi" placeholder="MM/AA" maxlength="5" oninput="formatCardExp(this);document.getElementById('card-exp-preview').textContent=this.value||'MM/AA'"></div><div class="fg"><label>CVV</label><input type="text" id="co-card-cvv" class="fi" placeholder="•••" maxlength="4"></div></div>
+        <div class="fg"><label>Parcelas</label><select class="fi" id="co-installments"><option value="1">1× de R$ <span id="co-amount">17,90</span> sem juros</option><option value="2">2× de R$ 8,95 sem juros</option><option value="3">3× de R$ 5,97 sem juros</option></select></div>
+      </div>
+
+      <!-- PIX form -->
+      <div id="pix-form" style="display:none">
+        <div class="pix-box">
+          <div class="pix-icon">⚡</div>
+          <div class="pix-title">Pagamento via Pix</div>
+          <p class="pix-desc">Após confirmar, você receberá o QR Code e a chave Pix no seu email. O acesso é liberado em até 5 minutos após o pagamento.</p>
+          <div class="pix-key-box"><span class="pix-key-label">Chave Pix (CNPJ)</span><span class="pix-key">00.000.000/0001-00</span></div>
+          <div class="pix-value"><span>Valor:</span><strong id="co-amount-pix">R$ 17,90</strong></div>
+        </div>
+      </div>
+
+      <div class="msg error" id="co-error"></div>
+      <div class="co-footer-btns">
+        <button class="btn-ghost" onclick="goCheckoutStep(1)">← Voltar</button>
+        <button class="btn-primary" id="co-finish-btn" onclick="goCheckoutStep(3)">Finalizar compra 🔒</button>
+      </div>
+      <div class="co-secure">🔒 Pagamento criptografado e seguro</div>
+    </div>
+
+    <!-- STEP 3: Success -->
+    <div id="co-step-3" style="display:none">
+      <div class="co-success">
+        <div class="co-success-icon">🎉</div>
+        <h3>Bem-vindo ao Pro!</h3>
+        <p>Seu acesso foi ativado com sucesso. Aproveite todos os recursos!</p>
+        <div class="co-success-features">
+          <div>✅ IA Organizadora desbloqueada</div>
+          <div>✅ Pomodoro Timer desbloqueado</div>
+          <div>✅ Relatórios desbloqueados</div>
+          <div>✅ Conquistas desbloqueadas</div>
+        </div>
+        <button class="btn-primary w100" style="margin-top:20px" onclick="closeCheckoutModal();goPage('ai',document.querySelector('[data-page=ai]'))">Explorar o Taskly Pro ⚡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: ADD TASK ═══════════════════ -->
+<div class="modal-overlay" id="task-modal">
+  <div class="modal-box">
+    <h3>Nova tarefa</h3>
+    <div class="fg"><label>Título *</label><input type="text" class="fi" id="mt-title" placeholder="Ex: Estudar para prova"></div>
+    <div class="fg"><label>Descrição</label><textarea class="fi" id="mt-desc" rows="3" placeholder="Detalhes opcionais..."></textarea></div>
+    <div class="form-row"><div class="fg"><label>Categoria</label><select class="fi" id="mt-cat"><option value="escola">📚 Escola</option><option value="work">💼 Trabalho</option><option value="curso">💻 Curso</option><option value="gym">🏋️ Academia</option><option value="freela">🔧 Freela</option></select></div><div class="fg"><label>Prioridade</label><select class="fi" id="mt-pri"><option value="alta">🔴 Alta</option><option value="media" selected>🟡 Média</option><option value="baixa">🟢 Baixa</option></select></div></div>
+    <div class="form-row"><div class="fg"><label>Data</label><input type="date" class="fi" id="mt-date"></div><div class="fg"><label>Horário</label><input type="time" class="fi" id="mt-time"></div></div>
+    <div class="msg error" id="mt-err"></div>
+    <div class="modal-footer"><button class="btn-ghost" onclick="closeTaskModal()">Cancelar</button><button class="btn-primary" onclick="saveNewTask()">Adicionar tarefa</button></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
